@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#0f172a" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="900" height="620" rx="42" fill="url(#glow)"/>
+  <g opacity="0.28" stroke="#ffffff" stroke-width="8" fill="none">
+    <rect x="75" y="80" width="750" height="460" rx="28"/>
+    <line x1="450" y1="80" x2="450" y2="540"/>
+    <circle cx="450" cy="310" r="86"/>
+    <rect x="75" y="205" width="120" height="210" rx="12"/>
+    <rect x="705" y="205" width="120" height="210" rx="12"/>
+  </g>
+  <circle cx="450" cy="310" r="185" fill="#ffffff" opacity="0.08"/>
+  <text x="450" y="350" text-anchor="middle" dominant-baseline="middle" font-size="205" filter="url(#shadow)">🧢</text>
+  <g opacity="0.8">
+    <circle cx="156" cy="104" r="9" fill="#f8fafc"/>
+    <circle cx="744" cy="112" r="7" fill="#f8fafc"/>
+    <circle cx="190" cy="508" r="6" fill="#facc15"/>
+    <circle cx="710" cy="494" r="8" fill="#facc15"/>
+  </g>
+</svg>

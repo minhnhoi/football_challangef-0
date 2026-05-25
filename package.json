@@ -1,0 +1,28 @@
+{
+  "name": "football-guess-arena",
+  "version": "1.0.0",
+  "description": "Web game nhìn hình đoán tên chủ đề bóng đá có trang admin thêm câu hỏi và xem kết quả người chơi.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.18.0",
+    "npm": ">=10.8.2"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "football",
+    "quiz",
+    "guess-image",
+    "nodejs",
+    "express",
+    "admin"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^2.1.1"
+  }
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#052e16" />
+  <title>Admin VAR - Football Guess Arena</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="admin-body">
+  <div class="stadium-bg" aria-hidden="true">
+    <div class="floodlight left"></div>
+    <div class="floodlight right"></div>
+    <div class="scoreboard-glow"></div>
+    <div class="pitch-lines"></div>
+    <div class="floating-ball ball-a">⚽</div>
+    <div class="floating-ball ball-b">🏆</div>
+  </div>
+
+  <main class="admin-shell">
+    <header class="admin-hero panel-card">
+      <div>
+        <div class="hero-badge"><span class="pulse-dot"></span> VAR CONTROL ROOM</div>
+        <h1>Quản trị Football Quiz</h1>
+        <p class="muted">Thêm câu hỏi không giới hạn, upload ảnh, nhập đáp án và xem toàn bộ bảng thành tích người chơi.</p>
+      </div>
+      <a class="btn secondary link-btn" href="/">Quay lại sân đấu</a>
+    </header>
+
+    <section class="admin-grid">
+      <form id="question-form" class="panel-card admin-form">
+        <div class="section-title compact">
+          <div>
+            <p class="eyebrow">Tạo pha bóng mới</p>
+            <h2>Thêm câu hỏi</h2>
+            <p class="muted tiny-note">Không giới hạn số lượng câu hỏi, thêm bao nhiêu cũng được.</p>
+          </div>
+          <span class="mini-ball">⚽</span>
+        </div>
+
+        <label>Câu hỏi / mô tả</label>
+        <input name="prompt" type="text" placeholder="Ví dụ: Đây là biểu tượng gì trong bóng đá?" required />
+
+        <label>Đáp án</label>
+        <input name="answer" type="text" placeholder="Ví dụ: QUẢ BÓNG" required />
+
+        <label>Gợi ý</label>
+        <input name="hint" type="text" placeholder="Ví dụ: Thường được sút trên sân" />
+
+        <label>Ảnh câu hỏi</label>
+        <label class="upload-zone">
+          <input name="image" type="file" accept="image/*" required />
+          <span>📸 Chọn ảnh từ máy</span>
+          <small>PNG, JPG, SVG, WEBP tối đa 5MB</small>
+        </label>
+
+        <button class="btn primary full" type="submit">Thêm vào trận đấu</button>
+        <p id="form-message" class="form-message"></p>
+      </form>
+
+      <section class="panel-card stat-panel">
+        <div class="section-title compact">
+          <div>
+            <p class="eyebrow">Live statistics</p>
+            <h2>Bảng điện tử</h2>
+          </div>
+          <span class="mini-ball">🏟️</span>
+        </div>
+        <div class="score-grid admin-stats">
+          <div class="score-card"><span id="stat-questions">0</span><small>Câu hỏi vô hạn</small></div>
+          <div class="score-card good"><span id="stat-players">0</span><small>Lượt chơi</small></div>
+          <div class="score-card bad"><span id="stat-wrong">0</span><small>Tổng sai</small></div>
+        </div>
+        <button id="refresh-btn" class="btn secondary full" type="button">Làm mới dữ liệu</button>
+        <button id="clear-results-btn" class="btn danger full" type="button">Xóa toàn bộ kết quả</button>
+      </section>
+    </section>
+
+    <section class="panel-card table-panel">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Question lineup</p>
+          <h2>Danh sách câu hỏi</h2>
+          <p class="muted">Bật/tắt câu hỏi như thay người trong trận.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ảnh</th>
+              <th>Câu hỏi</th>
+              <th>Đáp án</th>
+              <th>Gợi ý</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="questions-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel-card table-panel">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Player results</p>
+          <h2>Kết quả người chơi</h2>
+          <p class="muted">Tên, số câu đúng/sai/bỏ qua và lịch sử trả lời đều được lưu tại đây.</p>
+        </div>
+      </div>
+      <div id="results-list" class="results-list"></div>
+    </section>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

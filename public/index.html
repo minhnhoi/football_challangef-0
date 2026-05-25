@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#052e16" />
+  <title>Football Guess Arena</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="game-body">
+  <div class="stadium-bg" aria-hidden="true">
+    <div class="floodlight left"></div>
+    <div class="floodlight right"></div>
+    <div class="scoreboard-glow"></div>
+    <div class="pitch-lines"></div>
+    <div class="floating-ball ball-a">⚽</div>
+    <div class="floating-ball ball-b">🏆</div>
+    <div class="floating-ball ball-c">🥅</div>
+  </div>
+
+  <div id="goal-overlay" class="goal-overlay hidden" aria-live="polite">
+    <div class="goal-text">GOOOAL!</div>
+    <div class="goal-subtitle">Đáp án chuẩn như cú sút vào góc chữ A</div>
+  </div>
+
+  <main class="app-shell">
+    <section id="start-screen" class="start-screen panel-card entrance-card">
+      <div class="hero-badge"><span class="pulse-dot"></span> FOOTBALL GUESS ARENA</div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Đường hầm ra sân</p>
+          <h1>Nhìn hình<br><span>đoán bóng đá</span></h1>
+          <p class="muted hero-desc">Nhập tên cầu thủ của bạn, vào sân và ghép chữ cái để đoán đúng đáp án. Đúng sẽ nổ hiệu ứng goal, sai sẽ có tiếng cảnh báo VAR.</p>
+
+          <form id="start-form" class="start-form">
+            <label for="player-name">Tên người chơi</label>
+            <div class="input-row">
+              <input id="player-name" type="text" autocomplete="off" maxlength="40" placeholder="Ví dụ: Minh Striker" required />
+              <button class="btn primary" type="submit"><span>Ra sân</span> ⚽</button>
+            </div>
+          </form>
+
+          <div class="start-actions">
+            <a class="admin-link" href="">Phòng VAR /admin</a>
+          </div>
+        </div>
+
+        <aside class="match-ticket" aria-label="Thông tin trận đấu">
+          <div class="ticket-top">MATCH DAY</div>
+          <div class="ticket-ball">⚽</div>
+          <div class="ticket-title">Guess Cup</div>
+          <div class="ticket-row"><span>Mode</span><strong>Image Quiz</strong></div>
+          <div class="ticket-row"><span>Reward</span><strong>Goal Effect</strong></div>
+          <div class="ticket-row"><span>Sound</span><strong>Wrong MP3</strong></div>
+        </aside>
+      </div>
+
+      <div class="rule-grid">
+        <div class="rule-card"><strong>1</strong><span>Xem ảnh bóng đá</span></div>
+        <div class="rule-card"><strong>2</strong><span>Bấm chữ cái để điền</span></div>
+        <div class="rule-card"><strong>3</strong><span>Đúng thì qua câu mới</span></div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="game-screen panel-card hidden">
+      <header class="game-header">
+        <div class="player-card">
+          <div class="avatar-ring">⚽</div>
+          <div>
+            <p class="eyebrow">Cầu thủ</p>
+            <h2 id="player-display">---</h2>
+          </div>
+        </div>
+
+        <div class="score-grid live-score">
+          <div class="score-card good"><span id="correct-count">0</span><small>Goal</small></div>
+          <div class="score-card bad"><span id="wrong-count">0</span><small>VAR</small></div>
+          <div class="score-card"><span id="question-progress">0/0</span><small>Phút</small></div>
+        </div>
+      </header>
+
+      <div class="match-progress">
+        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+        <div class="progress-labels"><span>Kick-off</span><span>Full-time</span></div>
+      </div>
+
+      <div class="quick-tools" aria-label="Công cụ nhanh trong trận">
+        <button id="sound-toggle" class="tool-chip" type="button" aria-pressed="true">Âm thanh: ON</button>
+        <button id="shuffle-btn" class="tool-chip" type="button">Xáo chữ</button>
+        <button id="undo-btn" class="tool-chip" type="button">Lùi 1 chữ</button>
+        <span class="tool-chip combo-chip">Combo x<strong id="streak-display">0</strong></span>
+        <span id="device-status" class="device-status">Đang tối ưu thiết bị...</span>
+      </div>
+
+      <div id="message" class="message">Sẵn sàng ra sân chưa?</div>
+
+      <article class="question-card">
+        <div class="image-wrap">
+          <div class="net-bg"></div>
+          <img id="question-image" alt="Ảnh câu hỏi" />
+          <div class="image-shine"></div>
+        </div>
+        <div class="question-content">
+          <p class="eyebrow">Câu hỏi hiện tại</p>
+          <h3 id="question-prompt" class="prompt">Câu hỏi</h3>
+          <button id="hint-btn" class="btn ghost" type="button">Xin trợ lý HLV</button>
+          <p id="hint-text" class="hint hidden"></p>
+        </div>
+      </article>
+
+      <section class="answer-area">
+        <div class="section-label">Khung đáp án</div>
+        <div id="answer-slots" class="answer-slots"></div>
+        <div class="section-label">Bảng chữ cái</div>
+        <div id="letter-bank" class="letter-bank"></div>
+      </section>
+
+      <footer class="game-actions">
+        <button id="clear-btn" class="btn secondary" type="button">Thu hồi bóng</button>
+        <button id="check-btn" class="btn primary" type="button">Shooting</button>
+        <button id="skip-btn" class="btn danger" type="button">Trận khác</button>
+      </footer>
+    </section>
+
+    <section id="finish-screen" class="finish-screen panel-card hidden">
+      <div class="hero-badge"><span class="pulse-dot"></span> FULL TIME</div>
+      <h1>Trận đấu kết thúc</h1>
+      <p id="finish-summary" class="muted"></p>
+      <div class="finish-trophy">🏆</div>
+      <div class="finish-actions">
+        <button id="play-again-btn" class="btn primary" type="button">Chơi trận mới</button>
+        <a class="btn secondary link-btn" href="index.html">OK</a>
+      </div>
+    </section>
+  </main>
+
+  <audio id="wrong-audio" src="/sounds/wrong.mp3" preload="auto" playsinline></audio>
+  <script src="/js/game.js"></script>
+</body>
+</html>
